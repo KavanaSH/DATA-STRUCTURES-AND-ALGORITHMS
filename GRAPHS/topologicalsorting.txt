@@ -1,0 +1,12 @@
+void dfs(int node, vector<int> adj[],vector<int>& visited, stack<int>& st) {
+
+    visited[node] = 1;
+
+    for(int neighbor : adj[node]) {
+        if(!visited[neighbor]) {
+            dfs(neighbor, adj, visited, st);
+        }
+    }
+
+    st.push(node);
+}
