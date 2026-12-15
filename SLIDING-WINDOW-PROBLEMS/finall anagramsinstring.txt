@@ -1,0 +1,43 @@
+class Solution {
+public:
+    
+
+    vector<int> findAnagrams(string s, string p) {
+        vector<int> freq1(26,0);
+        vector<int> freq2(26,0);
+       vector<int> ans;
+       if(s.length()<p.length()){
+        return ans;
+       }
+        for(char ch:p){
+            freq1[ch-'a']++;
+        }
+         int k=p.length();
+         for(int i=0;i<k;i++){
+            freq2[s[i]-'a']++;
+         }
+        if(freq1==freq2){
+            ans.push_back(0);
+        }
+        for(int i=k;i<s.length();i++){
+            freq[s[i-k]-'a']--;
+            freq[s[i]-'a']++;
+            if(freq==freq2){
+                ans.push_back(i-k+1);
+            }
+        }
+         for(int i=k;i<s.length();i++){
+            freq2[s[i-k]-'a']--;
+            freq2[s[i]-'a']++;
+            if(freq1==freq2){
+                ans.push_back(i-k+1);
+            }
+
+         }
+         return ans;
+
+
+
+
+    }
+};
