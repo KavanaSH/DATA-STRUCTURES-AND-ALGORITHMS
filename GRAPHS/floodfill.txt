@@ -1,0 +1,20 @@
+class Solution {
+public:
+    void dfs(vector<vector<int>> &image,int i,int j,int newcolor,int orgcolor,int m,int n){
+        if(i<0 || j<0 || i>=m || j>=n || image[i][j]!=orgcolor || image[i][j]==newcolor){
+            return;
+        }
+        image[i][j]=newcolor;
+        dfs(image,i-1,j,newcolor,orgcolor,m,n);
+        dfs(image,i+1,j,newcolor,orgcolor,m,n);
+        dfs(image,i,j-1,newcolor,orgcolor,m,n);
+        dfs(image,i,j+1,newcolor,orgcolor,m,n);
+    }
+       
+    
+    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
+        int m=image.size();int n=image[0].size();
+        dfs(image,0,0,color,image[sr][sc],m,n);
+        return image;
+    }
+};
