@@ -1,0 +1,23 @@
+class Solution {
+public:
+    void combinsum(vector<int>&arr,int i,vector<int>&combin,vector<vector<int>>&ans,int target){
+        if(i==arr.size() || target<0){
+            return;
+        }
+        if(target==0){
+            ans.push_back(combin);
+            return;
+        }
+        combin.push_back(arr[i]);
+        combinsum(arr,i,combin,ans,target-arr[i]);
+       
+        combin.pop_back();
+        combinsum(arr,i+1,combin,ans,target);
+    }
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+        vector<int> combin;
+        vector<vector<int>> ans;
+        combinsum(candidates,0,combin,ans,target);
+        return ans;
+    }
+};
